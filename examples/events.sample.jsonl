@@ -1,0 +1,1 @@
+{"task_id":"example-task-001","repo_id":"example-repo","kind":"build","worker":"sol","effort":"medium","duration_ms":42000,"usage":{"input_tokens":12000,"cached_input_tokens":3000,"output_tokens":900,"reasoning_tokens":500},"outcome":"ready","checks":{"rust_test":"pass","rust_fmt":"pass"}}
