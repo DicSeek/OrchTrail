@@ -36,7 +36,9 @@ flowchart TD
 
 ## What exists today
 
-The current OrchRuntime repository implements the local control plane and several of these safeguards: `orch run` and `orch wait --collect`, Git worktree isolation, configured checks, task and usage accounting, event export, bounded repair attempts, optional second review, low-risk automatic merge to an integration ref, and controlled task finalization. Current behavior and exact configuration are documented in the upstream [OrchRuntime README](https://github.com/DicSeek/orch-runtime) and [example configuration](https://github.com/DicSeek/orch-runtime/blob/main/orch.example.toml).
+The [pinned runtime](compatibility.md) implements `orch run` and `orch wait --collect`, Git worktree isolation, configured checks, task and usage accounting, event export, bounded repair attempts, optional second review, low-risk automatic merge to an integration ref, and controlled task finalization. See the upstream [OrchRuntime README](https://github.com/DicSeek/orch-runtime/blob/f1ebab7b1156a22ad4b111db5ead216a3db0a114/README.md) and [example configuration](https://github.com/DicSeek/orch-runtime/blob/f1ebab7b1156a22ad4b111db5ead216a3db0a114/orch.example.toml).
+
+At this commit `key_only` uses paths, file count and net line changes. A small signature change in an ordinary module can escape these checks. For public interfaces, migrations or uncertain impact, use `second_review` set to `always`, omit `auto_merge` and review the frozen diff manually. The [release runbook](manual-release.md) covers the remaining steps.
 
 This workflow description does not change those runtime contracts. It provides the surrounding operating model and records future proposals separately.
 

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "repo_id": "sample-rust",
+  "kind": "build",
+  "access": "write",
+  "objective": "Add a concise installation section to README.md. Acceptance: the section describes the existing build and test commands without changing source code.",
+  "context_files": [
+    "README.md",
+    "Cargo.toml"
+  ],
+  "allowed_globs": [
+    "README.md"
+  ],
+  "forbidden_paths": [
+    ".git/**"
+  ],
+  "checks": [
+    "rust_test",
+    "rust_fmt"
+  ],
+  "interaction_policy": "no_prompt",
+  "second_review": "key_only"
+}

@@ -1,0 +1,3 @@
+requirement_id,accepted,released,regression,rolled_back,human_minutes,baseline_minutes
+feature-a,true,true,false,false,4,20
+fix-b,false,false,,,8,

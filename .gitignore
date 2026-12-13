@@ -11,5 +11,10 @@
 /local/
 /state/
 /artifacts/
+__pycache__/
+events.jsonl
+receipts.jsonl
+delivery-log.csv
+orch.toml
 Thumbs.db
 .DS_Store
