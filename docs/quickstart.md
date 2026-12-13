@@ -2,6 +2,8 @@
 
 For the **offline simulation**, run `python demo.py` from this repository's root with Python 3.11+ alone. [English](../README.md#offline-demo) · [中文](../README.zh-CN.md#离线演示). The demo verifies local checks, saved receipts and reporting. It does not exercise OrchRuntime, Git worktrees or a live reviewer.
 
+Before attempting a real task, run the read-only [environment doctor](doctor.md). It checks local prerequisites and configuration without dispatching work. Keep private configuration files and diagnostic output containing local paths out of commits.
+
 The steps below **dispatch real work**. They use Windows PowerShell, [OrchRuntime `f1ebab7`](compatibility.md), a configured writer and a trusted Rust Git repository with a committed `README.md`, `Cargo.toml`, `Cargo.lock`, sources, working tests and rustfmt. Configure the independent reviewer for tasks that require it. See the [component map](ecosystem.md) for the roles. Workers run with local permissions and may contact a provider. Read the [trust boundaries](../SECURITY.md) first. Run commands from this workflow repository's root.
 
 ## 1. Register the repository
@@ -12,7 +14,7 @@ Copy [orch.example.toml](../examples/orch.example.toml) to a private local `orch
 git -C C:\path\to\sample-rust branch orch/integration HEAD
 ```
 
-Keep credentials outside the TOML file and source repository. Follow the [upstream guide](https://github.com/DicSeek/orch-runtime/blob/f1ebab7b1156a22ad4b111db5ead216a3db0a114/README.md) for worker setup. Use the same config path and settings for `run`, `wait` and MCP. The example requests `rust_test` and `rust_fmt`, defined as command arrays in `repos.sample-rust.checks`. Check the proposed README text manually because the Rust checks cannot verify its accuracy.
+Keep credentials outside the TOML file and source repository. Follow the [upstream guide](https://github.com/DicSeek/orch-runtime/blob/f1ebab7b1156a22ad4b111db5ead216a3db0a114/README.md) for worker setup. Use the same config path and settings for `run`, `wait` and MCP. The example requests `rust_test` and `rust_fmt`, defined as command arrays in `repos.sample-rust.checks`. Its brief requires `key_only` second review, so configure an independent reviewer under `[workers.hydrogen]` before dispatch. Check the proposed README text manually because the Rust checks cannot verify its accuracy.
 
 ## 2. Dispatch the example task
 

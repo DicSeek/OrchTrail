@@ -1,29 +1,25 @@
+# Example values for the configuration fields described in docs/compatibility.md.
+# Replace every path and placeholder before using this file.
+
 schema_version = 1
 
 [runtime]
-db_path = 'C:\orch-runtime\state\orch.sqlite3'
-worktree_root = 'C:\orch-runtime\state\worktrees'
-artifact_root = 'C:\orch-runtime\state\artifacts'
+db_path = 'local/state.sqlite3'
+worktree_root = 'local/task-worktrees'
+artifact_root = 'local/task-artifacts'
 second_review = "key_only"
 interaction_policy = "no_prompt"
 
-[workers.hydrogen]
-gemlatch_bin = 'C:\path\to\gemlatch.exe'
-gateway_endpoint_env = "ORCH_GEMLATCH_LOCAL_ENDPOINT"
-
 [workers.sol]
-provider = "openai"
-model = "gpt-5-codex"
-allowed_providers = ["openai"]
-allowed_models = ["gpt-5-codex"]
-reasoning_effort = "high"
+provider = "replace-with-provider"
+model = "replace-with-model"
 credential_env = "ORCH_SOL_CREDENTIAL"
 
 [repos.sample-rust]
-root = 'C:\path\to\sample-rust'
+root = 'C:\\replace\\with\\sample-rust'
 target_ref = "refs/heads/orch/integration"
 forbidden_paths = [".git/**"]
 
 [repos.sample-rust.checks]
-rust_test = ["cargo", "test", "--locked"]
-rust_fmt = ["cargo", "fmt", "--all", "--", "--check"]
+rust_test = ["cargo", "test"]
+rust_fmt = ["cargo", "fmt", "--check"]

@@ -1,6 +1,6 @@
 # OrchTrail · Personal AI Workflow
 
-**Trace the work. Verify the change.**　[简体中文](README.zh-CN.md) · [Release v0.1.0](https://github.com/DicSeek/OrchTrail/releases/tag/v0.1.0) · [Component map](docs/ecosystem.md) · [Live quickstart](docs/quickstart.md)
+**Trace the work. Verify the change.**　[简体中文](README.zh-CN.md) · [Release v0.2.0](https://github.com/DicSeek/OrchTrail/releases/tag/v0.2.0) · [MIT License](LICENSE) · [Component map](docs/ecosystem.md) · [Live quickstart](docs/quickstart.md) · [Environment doctor](docs/doctor.md)
 
 You give an AI agent two changes to make. Your client disconnects. When you return, both changes have passed their checks. **Which one can you consider merging?**
 
@@ -60,6 +60,18 @@ For your own measurements, fill in a private [delivery log](examples/delivery-lo
 
 <a name="在自己的仓库里使用"></a>
 
+## Check live setup
+
+Before preparing a live task, run the read-only environment doctor. It does not dispatch work, execute configured checks or connect to the network. The offline demo remains usable without live components.
+
+```powershell
+python .\tools\doctor.py --config .\orch.toml
+```
+
+See the [doctor guide](docs/doctor.md), [live quickstart](docs/quickstart.md), and [first-use evidence template](docs/first-use-record.template.md). Real task execution and independent first-use observations still need to be recorded after an actual trial.
+
+> **v0.2.0 field status:** the diagnostic and setup guidance are released. Real OrchRuntime dispatch/recovery and an independent first-time user trial have not yet been verified; see the [release notes](docs/release-v0.2.0.md).
+
 ## Use your own repository
 
 OrchTrail provides templates, configuration examples, a release runbook and offline tools. [OrchRuntime `f1ebab7`](https://github.com/DicSeek/orch-runtime/tree/f1ebab7b1156a22ad4b111db5ead216a3db0a114) dispatches live tasks to a local worker in an isolated Git worktree. The live example uses Windows and PowerShell.
@@ -84,9 +96,9 @@ Use this path for long builds, work spanning multiple sessions or independent re
 | Inputs and exports | [Compatibility](docs/compatibility.md) · [Brief schema](schemas/task-brief-v1.schema.json) · [Terminal event schema](schemas/terminal-event-v1.schema.json) |
 | Delivery quality | [Metrics and historical samples](docs/metrics.md) · [Sample events](examples/events.sample.jsonl) · [Report code](tools/workflow_report.py) |
 | Execution permissions and privacy | [Security](SECURITY.md) |
-| Contributing and releases | [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [v0.1.0 release notes](docs/release-v0.1.0.md) |
+| Contributing and releases | [Contributing](CONTRIBUTING.md) · [Source and permissions audit](docs/permissions-audit.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [v0.2.0 release notes](docs/release-v0.2.0.md) · [v0.1.0 release notes](docs/release-v0.1.0.md) |
 
-This repository has no declared license. Its scope and rights holder attribution await maintainer confirmation. External projects retain their own terms.
+OrchTrail-authored materials are licensed under the [MIT License](LICENSE). External projects and third-party materials retain their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md) and the [source and permissions audit](docs/permissions-audit.md).
 
 [![Validate examples](https://github.com/DicSeek/OrchTrail/actions/workflows/validate-examples.yml/badge.svg?branch=main)](https://github.com/DicSeek/OrchTrail/actions/workflows/validate-examples.yml)
 

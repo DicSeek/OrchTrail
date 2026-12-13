@@ -1,6 +1,6 @@
 # OrchTrail · Personal AI Workflow
 
-**从任务到交付，每一步都有据可查。**　[English](README.md) · [v0.1.0 正式版](https://github.com/DicSeek/OrchTrail/releases/tag/v0.1.0) · [项目关系](docs/ecosystem.md) · [真实接入](docs/quickstart.md)
+**从任务到交付，每一步都有据可查。**　[English](README.md) · [v0.2.0 正式版](https://github.com/DicSeek/OrchTrail/releases/tag/v0.2.0) · [MIT 许可证](LICENSE) · [项目关系](docs/ecosystem.md) · [真实接入](docs/quickstart.zh-CN.md) · [环境诊断](docs/doctor.md)
 
 你把两项修改交给 AI，离开后客户端断线。回来时，两项检查都通过了。**哪一项可以考虑合并？**
 
@@ -54,6 +54,18 @@ python tools/workflow_report.py `
 
 这是合成数据的演示结果。要评估自己的工作流，可在本地填写[交付记录](examples/delivery-log.example.csv)，按[指标定义](docs/metrics.md)选取同一时间段的任务和需求。
 
+## 先检查真实接入环境
+
+在准备运行时和工作进程后，先运行只读诊断。它不会派单、执行检查命令或联网；缺少实时组件时，离线演示仍可单独运行。
+
+```powershell
+python .\tools\doctor.py --config .\orch.toml
+```
+
+详见[诊断结果与修复步骤](docs/doctor.md)和[真实接入快速开始](docs/quickstart.zh-CN.md)。首次真实任务及独立试用尚待实际执行，完成后可按[试用记录模板](docs/first-use-record.template.md)记录脱敏证据。
+
+> **v0.2.0 实测状态：**诊断工具与接入文档已发布；真实 OrchRuntime 派单/恢复和独立新手试用尚未验证。详见[v0.2.0 发布说明](docs/release-v0.2.0.md)。
+
 ## 在自己的仓库里使用
 
 ![Personal AI Workflow · 从任务简报、隔离执行、检查审阅到人工集成与发布](docs/workflow-overview.svg)
@@ -78,9 +90,9 @@ python tools/workflow_report.py `
 | 哪些字段可以提交或导出 | [版本兼容性](docs/compatibility.md) · [任务简报 Schema](schemas/task-brief-v1.schema.json) · [终态事件 Schema](schemas/terminal-event-v1.schema.json) |
 | 如何衡量交付质量 | [历史样本与指标口径](docs/metrics.md) · [终态事件示例](examples/events.sample.jsonl) · [报告源码](tools/workflow_report.py) |
 | 哪些信息应留在本地 | [执行权限与隐私说明](SECURITY.md) |
-| 如何参与和跟进版本 | [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md) · [路线图](ROADMAP.md) · [v0.1.0 发布说明](docs/release-v0.1.0.md) |
+| 如何参与和跟进版本 | [贡献指南](CONTRIBUTING.md) · [来源与许可审计](docs/permissions-audit.md) · [更新记录](CHANGELOG.md) · [路线图](ROADMAP.md) · [v0.2.0 发布说明](docs/release-v0.2.0.md) · [v0.1.0 发布说明](docs/release-v0.1.0.md) |
 
-本仓库尚未声明许可证，许可范围和权利人署名待维护者确认。外部项目遵循各自的许可条款。
+OrchTrail 自有内容采用 [MIT 许可证](LICENSE)。外部项目和第三方材料遵循各自的许可条款，详见[第三方声明](THIRD_PARTY_NOTICES.md)和[来源与许可审计](docs/permissions-audit.md)。
 
 [![校验示例](https://github.com/DicSeek/OrchTrail/actions/workflows/validate-examples.yml/badge.svg?branch=main)](https://github.com/DicSeek/OrchTrail/actions/workflows/validate-examples.yml)
 

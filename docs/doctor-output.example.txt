@@ -1,0 +1,18 @@
+Sample run: Windows, Python 3.13, Git 2.54.0; OrchRuntime and local config not installed.
+
+ORCHTRAIL LOCAL DIAGNOSTIC
+Read-only: no tasks dispatched; no configured checks or workers run.
+
+Offline demo
+  [PASS] Python: Python 3.13
+  [PASS] Demo files: Offline demo entry point is available.
+  [PASS] External services: The offline demo uses the Python standard library; Git, OrchRuntime and credentials are not required.
+Live setup
+  [PASS] Git: Git 2.54.0.windows.1 is available.
+  [FAIL] OrchRuntime: No local OrchRuntime CLI version could be read.
+         Fix: Install the pinned OrchRuntime build and add orch to PATH, or pass its executable with --runtime.
+  [FAIL] Repository registration: No local OrchRuntime configuration file was found.
+         Fix: Copy examples/orch.example.toml to a private orch.toml, then set repos.<repo_id>.root.
+  [SKIP] Check names: Cannot compare brief check names until a valid configuration is available.
+  [SKIP] Writer settings: Cannot inspect writer settings until a valid configuration is available.
+  [SKIP] Reviewer settings: Cannot inspect reviewer settings until a valid configuration is available.
