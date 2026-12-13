@@ -1,6 +1,6 @@
 # Security and permissions / 安全与公开范围
 
-Use synthetic examples in public reports. Keep real logs, prompts, private code, credentials and local paths private. Report sensitive issues through [GitHub private reporting](https://github.com/DicSeek/personal-ai-workflow/security/advisories/new). If unavailable, request a private channel without disclosing details. Report external tool issues upstream.
+Use synthetic examples in public reports. Keep real logs, prompts, private code, credentials and local paths private. Report sensitive issues through [GitHub private reporting](https://github.com/DicSeek/OrchTrail/security/advisories/new). If unavailable, request a private channel without disclosing details. Report external tool issues upstream.
 
 `python demo.py` uses temporary synthetic files. Real workers and checks run with local permissions. Only use trusted repositories and commands. Git worktrees do not provide a sandbox.
 
@@ -12,6 +12,6 @@ This repository has no declared license. Public visibility does not grant reuse 
 
 公开示例使用合成数据。原始任务日志、提示词、源代码片段、完整台账、账号配置、密钥和本机部署路径应保留在本地。提交前检查新增内容及 Git 历史。
 
-发现安全问题时，请尝试使用 [GitHub 私密安全公告](https://github.com/DicSeek/personal-ai-workflow/security/advisories/new) 联系维护者；如果该入口不可用，可先通过不含敏感细节的公开 issue 请求私下联系方式。不要在公开 issue 中粘贴漏洞细节、凭证或其他敏感值。外部运行时的软件漏洞应向对应项目报告。
+发现安全问题时，请尝试使用 [GitHub 私密安全公告](https://github.com/DicSeek/OrchTrail/security/advisories/new) 联系维护者；如果该入口不可用，可先通过不含敏感细节的公开 issue 请求私下联系方式。不要在公开 issue 中粘贴漏洞细节、凭证或其他敏感值。外部运行时的软件漏洞应向对应项目报告。
 
 本仓库尚未声明许可证。公开可见不代表授予复制、修改、再发布或商用的许可；在维护者选择许可证前，请勿假定仓库内容可按特定开源许可证使用。

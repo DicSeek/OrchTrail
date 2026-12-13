@@ -3,7 +3,7 @@ name: OrchTrail feedback / 问题反馈
 about: Report a reproducible issue or a confusing step / 报告可复现的问题或难懂的步骤
 ---
 
-Use synthetic examples only. Remove real logs, tokens, credentials, private code and local paths, including those in screenshots. Report security issues privately using [SECURITY.md](https://github.com/DicSeek/personal-ai-workflow/blob/main/SECURITY.md).
+Use synthetic examples only. Remove real logs, tokens, credentials, private code and local paths, including those in screenshots. Report security issues privately using [SECURITY.md](https://github.com/DicSeek/OrchTrail/blob/main/SECURITY.md).
 
 仅使用合成示例。请移除真实日志、令牌、凭证、私有代码和本地路径，截图也要检查。安全问题请按安全说明私下报告。
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/DicSeek/personal-ai-workflow/blob/main/schemas/terminal-event-v1.schema.json",
+  "$id": "https://github.com/DicSeek/OrchTrail/blob/main/schemas/terminal-event-v1.schema.json",
   "title": "OrchRuntime terminal event v1",
   "type": "object",
   "additionalProperties": true,

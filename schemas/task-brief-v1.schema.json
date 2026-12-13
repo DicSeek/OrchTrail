@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/DicSeek/personal-ai-workflow/blob/main/schemas/task-brief-v1.schema.json",
+  "$id": "https://github.com/DicSeek/OrchTrail/blob/main/schemas/task-brief-v1.schema.json",
   "title": "OrchRuntime TaskBrief v1",
   "type": "object",
   "$defs": {

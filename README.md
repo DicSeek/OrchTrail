@@ -1,6 +1,6 @@
 # OrchTrail · Personal AI Workflow
 
-**Trace the work. Verify the change.**　[简体中文](README.zh-CN.md) · [Component map](docs/ecosystem.md) · [Live quickstart](docs/quickstart.md)
+**Trace the work. Verify the change.**　[简体中文](README.zh-CN.md) · [Release v0.1.0](https://github.com/DicSeek/OrchTrail/releases/tag/v0.1.0) · [Component map](docs/ecosystem.md) · [Live quickstart](docs/quickstart.md)
 
 You give an AI agent two changes to make. Your client disconnects. When you return, both changes have passed their checks. **Which one can you consider merging?**
 
@@ -84,11 +84,11 @@ Use this path for long builds, work spanning multiple sessions or independent re
 | Inputs and exports | [Compatibility](docs/compatibility.md) · [Brief schema](schemas/task-brief-v1.schema.json) · [Terminal event schema](schemas/terminal-event-v1.schema.json) |
 | Delivery quality | [Metrics and historical samples](docs/metrics.md) · [Sample events](examples/events.sample.jsonl) · [Report code](tools/workflow_report.py) |
 | Execution permissions and privacy | [Security](SECURITY.md) |
-| Contributing and releases | [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Draft v0.1.0 notes](docs/release-v0.1.0.md) |
+| Contributing and releases | [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [v0.1.0 release notes](docs/release-v0.1.0.md) |
 
 This repository has no declared license. Its scope and rights holder attribution await maintainer confirmation. External projects retain their own terms.
 
-[![Validate examples](https://github.com/DicSeek/personal-ai-workflow/actions/workflows/validate-examples.yml/badge.svg?branch=main)](https://github.com/DicSeek/personal-ai-workflow/actions/workflows/validate-examples.yml)
+[![Validate examples](https://github.com/DicSeek/OrchTrail/actions/workflows/validate-examples.yml/badge.svg?branch=main)](https://github.com/DicSeek/OrchTrail/actions/workflows/validate-examples.yml)
 
 <details>
 <summary><strong>Run the CI checks locally</strong></summary>
