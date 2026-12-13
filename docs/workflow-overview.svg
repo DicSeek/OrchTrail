@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 340" width="1080" height="340" role="img" aria-labelledby="title description">
+  <title id="title">Personal AI Workflow</title>
+  <desc id="description">从明确任务范围、隔离执行，到检查审阅与人工发布。右侧分层图表示相互独立的 Git 工作区。</desc>
+  <defs>
+    <linearGradient id="backdrop" x2="1" y2="0.25">
+      <stop stop-color="#0c172c"/><stop offset="1" stop-color="#112946"/>
+    </linearGradient>
+    <linearGradient id="sheet" x2="0.95" y2="0.3">
+      <stop stop-color="#26496d"/><stop offset="1" stop-color="#143353"/>
+    </linearGradient>
+    <linearGradient id="surface" x2="1" y2="0.6">
+      <stop stop-color="#237879"/><stop offset="1" stop-color="#175065"/>
+    </linearGradient>
+    <pattern id="grid" width="68" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 17 34 0 68 17 34 34Z" fill="none" stroke="#8bdafa" stroke-opacity=".14"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".55" stop-color="white"/></linearGradient>
+    <mask id="ramp"><rect x="610" width="470" height="230" fill="url(#fade)"/></mask>
+    <path id="plane" d="M-112 -6 -12 -55 Q0 -61 12 -55 L112 -6 Q124 0 112 6 L12 55 Q0 61 -12 55 L-112 6 Q-124 0 -112 -6Z"/>
+    <path id="next" d="M0 0H47M40 -7 47 0 40 7" stroke="#75a0be" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <clipPath id="frame"><rect width="1080" height="340" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)" font-family="'Segoe UI',Arial,'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect width="1080" height="340" fill="url(#backdrop)"/>
+    <rect x="610" width="470" height="230" fill="url(#grid)" mask="url(#ramp)"/>
+    <g transform="translate(873 82)" stroke-width="2" stroke-linejoin="round">
+      <g stroke="#659ae5" stroke-dasharray="4 5" fill="none">
+        <path d="M-109 70 -178 36 -178 -1M108 36 175 2 175 -36M0 125V143"/>
+      </g>
+      <circle cx="-178" cy="-3" r="4" fill="#88baff"/><circle cx="175" cy="-38" r="4" fill="#67ecd0"/>
+      <use href="#plane" y="70" fill="url(#sheet)" stroke="#568bd6"/>
+      <use href="#plane" y="35" fill="url(#sheet)" stroke="#8abcff"/>
+      <use href="#plane" fill="url(#surface)" stroke="#65ebd1"/>
+      <path d="M-54 0 0 27 57 -2M-20 17 16 -1Q25 -6 14 -12L-4 -21" fill="none" stroke="#92ffe3" stroke-width="5"/>
+      <g stroke="#bdfff0" fill="#175267" stroke-width="4">
+        <ellipse cx="-54" rx="10" ry="6"/><ellipse cx="57" cy="-2" rx="10" ry="6"/><ellipse cx="-4" cy="-21" rx="10" ry="6"/>
+      </g>
+      <path d="M-135 -35v18m-9 -9h18M132 80v14m-7 -7h14" stroke="#91f8e2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(52 50)">
+      <path d="M0 -8 9 0 0 8M15 8H29" stroke="#66ead0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="47" y="6" fill="#83ecd9" font-size="17" font-weight="600" letter-spacing="3">DICSEEK  /  DEVELOPER TOOLS</text>
+      <text x="-3" y="80" font-size="61" font-weight="700" letter-spacing="-2" fill="#f5faff">Personal AI <tspan fill="#70ecd2">Workflow</tspan></text>
+      <text y="135" font-size="26" fill="#d4e2f5">让 AI 在独立工作区写代码，由你审阅和发布。</text>
+    </g>
+    <path d="M0 230H1080V340H0Z" fill="#0b182c"/>
+    <path d="M0 230H1080" stroke="#34506b"/>
+    <g transform="translate(53 285)" stroke="#72e8d0" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M0 -16H23L32 -7V16H0ZM22 -16V-6H32M7 1h16M7 9h10"/>
+      <path transform="translate(263 0)" d="M1 12V-12A4 4 0 0 1 5 -16H31A4 4 0 0 1 35 -12V12A4 4 0 0 1 31 16H5A4 4 0 0 1 1 12ZM10 -7 17 0 10 7M21 7H27"/>
+      <g transform="translate(544 -2)"><circle r="14"/><path d="M10 10 19 19M-6 0 -2 4 6 -5"/></g>
+      <path transform="translate(791 0)" d="M0 5V16H34V5M17 6V-16M7 -6 17 -16 27 -6"/>
+    </g>
+    <g font-size="25" font-weight="600" fill="#f0f6ff">
+      <text x="103" y="294">任务简报</text><text x="367" y="294">隔离执行</text>
+      <text x="631" y="294">检查审阅</text><text x="895" y="294">人工发布</text>
+    </g>
+    <use href="#next" x="233" y="285"/><use href="#next" x="497" y="285"/><use href="#next" x="761" y="285"/>
+  </g>
+</svg>
