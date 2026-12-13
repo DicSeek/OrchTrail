@@ -87,6 +87,17 @@ class ExampleTests(unittest.TestCase):
                 self.assertEqual(event["checks"], dict.fromkeys(self.brief["checks"], "pass"))
         self.assertEqual({events[task]["outcome"] for task in seen}, {"ready", "needs_brain"})
 
+    def test_entry_points_share_demo_commands_and_runtime_baseline(self):
+        english = (ROOT / "README.md").read_text(encoding="utf-8")
+        chinese = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+        for page, alternate in ((english, "README.zh-CN.md"), (chinese, "README.md")):
+            self.assertIn(f"]({alternate})", page.split("## ", 1)[0])
+            for text in ("Python 3.11+", "python demo.py", "OFFLINE SIMULATION", "docs/ecosystem.md",
+                         "docs/quickstart.md", "orch-runtime/tree/f1ebab7", "second_review_unavailable"):
+                self.assertIn(text, page)
+        commands = r"```(?:sh|powershell)\n(.*?)```"
+        self.assertEqual(re.findall(commands, english, re.S), re.findall(commands, chinese, re.S))
+
     def test_local_markdown_links(self):
         for folder in (ROOT, ROOT / "docs", ROOT / "templates"):
             for path in folder.glob("*.md" if folder == ROOT else "**/*.md"):

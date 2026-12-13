@@ -1,4 +1,12 @@
-# 安全与公开范围
+# Security and permissions / 安全与公开范围
+
+Use synthetic examples in public reports. Keep real logs, prompts, private code, credentials and local paths private. Report sensitive issues through [GitHub private reporting](https://github.com/DicSeek/personal-ai-workflow/security/advisories/new). If unavailable, request a private channel without disclosing details. Report external tool issues upstream.
+
+`python demo.py` uses temporary synthetic files. Real workers and checks run with local permissions. Only use trusted repositories and commands. Git worktrees do not provide a sandbox.
+
+This repository has no declared license. Public visibility does not grant reuse rights. External projects retain their own license terms. See the [source inventory](CONTRIBUTING.md#sources-and-permissions).
+
+## 中文
 
 本项目记录个人工作流，实际执行由外部运行时和本地工具完成。执行器通常继承本地用户权限，Git worktree 与进程回收不是安全沙箱。只在理解并信任仓库及验收命令的前提下执行。
 

@@ -9,14 +9,40 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: ${{ matrix.python }}
+      - name: Check the offline demo twice before installing test dependencies
+        shell: bash
+        run: |
+          first="$RUNNER_TEMP/demo-first.txt"
+          second="$RUNNER_TEMP/demo-second.txt"
+          test -z "$(git status --porcelain)"
+          time python demo.py | tee "$first"
+          python demo.py > "$second"
+          diff -u "$first" "$second"
+          test -z "$(git status --porcelain)"
+          {
+            echo "### $RUNNER_OS · $(python --version)"
+            echo "[$GITHUB_SHA]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+            echo '```text'
+            cat "$first"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - run: python -m pip install jsonschema==4.23.0
-      - name: Validate examples, documentation links and report
+      - name: Validate demo, examples, documentation links and report
         run: python -m unittest discover -s tests -v
       - name: Run report on synthetic data
         run: python tools/workflow_report.py --events examples/events.sample.jsonl --receipts examples/receipts.sample.jsonl --delivery-log examples/delivery-log.example.csv

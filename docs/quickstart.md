@@ -1,6 +1,8 @@
-# Quickstart
+# Quickstart · Dispatch a live task with OrchRuntime
 
-To explore the data without dispatching work, start with the [offline report](../README.md#先用合成数据试跑). For a live task, install the [pinned runtime](compatibility.md) and use a trusted Rust Git repository with a committed `README.md`, `Cargo.toml`, `Cargo.lock`, sources, working tests and rustfmt. Run the commands from this workflow repository's root.
+For the **offline simulation**, run `python demo.py` from this repository's root with Python 3.11+ alone. [English](../README.md#offline-demo) · [中文](../README.zh-CN.md#离线演示). The demo verifies local checks, saved receipts and reporting. It does not exercise OrchRuntime, Git worktrees or a live reviewer.
+
+The steps below **dispatch real work**. They use Windows PowerShell, [OrchRuntime `f1ebab7`](compatibility.md), a configured writer and a trusted Rust Git repository with a committed `README.md`, `Cargo.toml`, `Cargo.lock`, sources, working tests and rustfmt. Configure the independent reviewer for tasks that require it. See the [component map](ecosystem.md) for the roles. Workers run with local permissions and may contact a provider. Read the [trust boundaries](../SECURITY.md) first. Run commands from this workflow repository's root.
 
 ## 1. Register the repository
 
@@ -31,7 +33,7 @@ $taskId = '<task_id from the first JSON line>'
 & 'C:\path\to\orch.exe' wait $taskId --config '.\orch.toml' --collect --timeout 600
 ```
 
-Exit code `20` means the local wait expired. Wait again with the same ID. Compare the [synthetic receipts](../examples/receipts.sample.jsonl). The first task is `ready` with integration pending. The second is a separate fix with mandatory review. Its checks pass, but review is unavailable and `needs_brain` blocks integration. Follow the [manual integration and release steps](manual-release.md) for the decision.
+Exit code `20` means the local wait expired. Wait again with the same ID. Compare the [synthetic receipts](../examples/receipts.sample.jsonl). The first task is `ready` with integration pending. The second is a separate fix with mandatory review. Its checks pass, but review is unavailable and `needs_brain` blocks integration. Confirm the receipt `id` matches the saved `task_id` and compare `second_review.candidate_oid` with the commit you intend to integrate. A changed candidate needs fresh evidence. Follow the [manual integration and release steps](manual-release.md) for the decision.
 
 ## 3. Validate the examples
 
